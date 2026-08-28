@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelUtizen Starter Book — Portofolio &amp; Resume</title>
+  <meta name="description" content="Portofolio, Mind of Us, dan Resume PKKMB Universitas Telkom 2026." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/print.css" media="print" />
+</head>
+<body>
+
+  <!-- ================= NAVIGASI (hanya tampil di layar) ================= -->
+  <header class="nav" id="nav">
+    <a class="nav__mark" href="#hero">
+      <span class="nav__dot" aria-hidden="true"></span>
+      <span class="nav__markText" id="navName">Starter Book</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigasi halaman">
+      <a href="#profil">Profil</a>
+      <a href="#swot">SWOT</a>
+      <a href="#mindofus">Mind of Us</a>
+      <a href="#resume">Resume</a>
+      <a href="#pengalaman" id="navPengalaman">Pengalaman</a>
+    </nav>
+    <button class="btn btn--sm" id="btnPrint" type="button">Unduh PDF</button>
+  </header>
+
+  <!-- ================= 00 · HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__bar hero__bar--top">
+      <span id="heroBarKampus">Telkom University</span>
+      <span id="heroBarAcara">PKKMB Universitas</span>
+    </div>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow"><span class="eyebrow__num">00</span> TelUtizen Starter Book <span id="heroTahun"></span></p>
+        <h1 class="hero__name" id="heroNama">—</h1>
+        <div class="hero__rule" aria-hidden="true"></div>
+        <ul class="katalist" id="heroTigaKata"></ul>
+        <dl class="hero__meta" id="heroMeta"></dl>
+        <div class="hero__cta">
+          <a class="btn" href="#profil">Mulai baca <span aria-hidden="true">↓</span></a>
+          <button class="btn btn--ghost" id="btnPrint2" type="button">Unduh PDF</button>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <div class="frame">
+          <img id="heroFoto" alt="Foto formal diri" />
+          <figcaption class="frame__cap" id="heroFotoCap"></figcaption>
+        </div>
+      </figure>
+    </div>
+    <div class="hero__bar hero__bar--bot">
+      <span id="heroBarFile">—</span>
+      <span>Portofolio · Mind of Us · Resume</span>
+    </div>
+    <p class="hero__scroll" aria-hidden="true">SCROLL</p>
+  </section>
+
+  <!-- ================= 01 · PROFIL DIRI ================= -->
+  <section class="sec" id="profil">
+    <div class="sec__head">
+      <p class="eyebrow"><span class="eyebrow__num">01</span> Profil Diri</p>
+      <h2 class="sec__title">Perkenalan</h2>
+    </div>
+    <div class="profil">
+      <div class="panel panel--wide">
+        <p class="label">Deskripsi Singkat</p>
+        <div class="prose" id="profilDeskripsi"></div>
+      </div>
+      <div class="panel">
+        <p class="label">Hobi</p>
+        <ul class="chips" id="profilHobi"></ul>
+      </div>
+      <div class="panel panel--accent">
+        <p class="label">Fun Fact</p>
+        <p class="quote" id="profilFunFact"></p>
+      </div>
+      <div class="panel panel--wide">
+        <p class="label">Harapan Selama Menjadi Mahasiswa Telkom University</p>
+        <p class="prose" id="profilHarapan"></p>
+      </div>
+      <div class="panel panel--wide">
+        <p class="label">Data Identitas</p>
+        <dl class="idgrid" id="profilIdentitas"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · SWOT ================= -->
+  <section class="sec" id="swot">
+    <div class="sec__head">
+      <p class="eyebrow"><span class="eyebrow__num">02</span> Analisis Diri</p>
+      <h2 class="sec__title">SWOT</h2>
+      <p class="sec__lede">Peta kekuatan, kelemahan, peluang, dan tantangan sebagai dasar rencana pengembangan diri.</p>
+    </div>
+    <div class="swot" id="swotGrid"></div>
+  </section>
+
+  <!-- ================= 03 · MIND OF US ================= -->
+  <section class="sec" id="mindofus">
+    <div class="sec__head">
+      <p class="eyebrow"><span class="eyebrow__num">03</span> Mind of Us</p>
+      <h2 class="sec__title">Mind Map Kelompok</h2>
+      <p class="sec__lede">Pusat berisi identitas diri, cabang berisi profil anggota satu kelompok.</p>
+    </div>
+    <div class="mapwrap">
+      <svg class="mindmap" id="mindmap" viewBox="0 0 1000 690" role="img"
+           aria-label="Mind map identitas diri dan anggota kelompok"></svg>
+    </div>
+    <div class="teman" id="temanGrid"></div>
+  </section>
+
+  <!-- ================= 04 · RESUME ================= -->
+  <section class="sec" id="resume">
+    <div class="sec__head">
+      <p class="eyebrow"><span class="eyebrow__num">04</span> Resume</p>
+      <h2 class="sec__title">Materi PKKMB</h2>
+      <p class="sec__lede">Rangkuman tiap materi: poin utama, hal yang dipelajari, dan kesimpulan.</p>
+    </div>
+    <div class="resume" id="resumeList"></div>
+  </section>
+
+  <!-- ================= 05 · PENGALAMAN (opsional) ================= -->
+  <section class="sec" id="pengalaman">
+    <div class="sec__head">
+      <p class="eyebrow"><span class="eyebrow__num">05</span> Pengalaman</p>
+      <h2 class="sec__title">Organisasi &amp; Kepanitiaan</h2>
+    </div>
+    <div class="timeline" id="pengalamanList"></div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot" id="foot">
+    <div class="foot__grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">—</span> Penutup</p>
+        <p class="foot__big" id="footNama">—</p>
+        <p class="foot__sub" id="footSub"></p>
+      </div>
+      <div class="foot__side">
+        <p class="label">Berkas Pengumpulan</p>
+        <p class="mono" id="footFile">—</p>
+        <p class="label" style="margin-top:1.25rem">Batas Akhir</p>
+        <p class="mono" id="footDeadline">—</p>
+        <button class="btn btn--ghost" id="btnPrint3" type="button">Unduh PDF</button>
+      </div>
+    </div>
+    <p class="foot__fine">Disusun sebagai pemenuhan tugas TelUtizen Starter Book — Portofolio &amp; Resume.</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

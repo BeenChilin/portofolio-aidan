@@ -1,0 +1,11 @@
+# Hasil ekspor PDF — dibuat ulang oleh ./export-pdf.sh
+dist/
+
+# Pengaturan lokal (khusus mesin ini)
+.claude/settings.local.json
+
+# Sampah sistem operasi
+.DS_Store
+Thumbs.db
+*~
+*.swp

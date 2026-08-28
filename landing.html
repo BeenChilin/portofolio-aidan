@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     TELUTIZEN STARTER BOOK 2026 — LANDING PAGE (SATU HALAMAN)
+     --------------------------------------------------------------------------
+     Hasil gabungan 7 halaman Stitch menjadi satu single-page scroll:
+       00 Hero → 01 Profil → 02 SWOT → 03 Mind of Us → 04 Resume
+       → 05 Pengalaman → Penutup
+     Satu <head>, satu tailwind.config, satu navbar, satu footer.
+     Isi teks di file ini masih DATA CONTOH — ganti dengan data aslimu.
+     Catatan: file ini memakai Tailwind CDN (butuh internet).
+     Versi offline + sumber PDF tetap di index.html.
+     ========================================================================== -->
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TelUtizen Starter Book 2026 — Ahmad Budi Santoso</title>
+<meta name="description" content="Portofolio & Resume PKKMB Universitas Telkom 2026 — profil diri, analisis SWOT, mind of us, dan resume materi." />
+<meta name="theme-color" content="#08080A" />
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "background":       "#08080A",
+          "surface":          "#0D0D11",
+          "surface-raised":   "#0D0D11",
+          "surface-inset":    "#13131A",
+          "surface-hover":    "#1B1B23",
+          "on-surface":       "#F4F1EA",
+          "on-surface-dim":   "#B9B2A5",
+          "on-surface-muted": "#8A8479",
+          "primary":          "#C9A24B",
+          "primary-bright":   "#EBD79B",
+          "outline-gold":     "rgba(201,162,75,0.24)",
+          "outline-variant":  "rgba(201,162,75,0.14)",
+          "signal":           "#E62129"
+        },
+        fontFamily: {
+          "display":       ["Playfair Display", "serif"],
+          "display-xl":    ["Playfair Display", "serif"],
+          "display-lg":    ["Playfair Display", "serif"],
+          "headline-lg":   ["Playfair Display", "serif"],
+          "headline-md":   ["Playfair Display", "serif"],
+          "headline-sm":   ["Playfair Display", "serif"],
+          "quote":         ["Playfair Display", "serif"],
+          "sans":          ["Inter", "sans-serif"],
+          "title-md":      ["Inter", "sans-serif"],
+          "body-md":       ["Inter", "sans-serif"],
+          "body-sm":       ["Inter", "sans-serif"],
+          "body-strong":   ["Inter", "sans-serif"],
+          "data-value":    ["Inter", "sans-serif"],
+          "mono":          ["JetBrains Mono", "monospace"],
+          "mono-md":       ["JetBrains Mono", "monospace"],
+          "label-eyebrow": ["JetBrains Mono", "monospace"],
+          "label-caps":    ["JetBrains Mono", "monospace"],
+          "label-micro":   ["JetBrains Mono", "monospace"],
+          "label-button":  ["JetBrains Mono", "monospace"]
+        },
+        fontSize: {
+          /* clamp() dipakai supaya tipografi display tidak meluber di layar HP */
+          "display-xl":    ["clamp(2.6rem, 12vw, 6.6rem)", { lineHeight: "0.94", letterSpacing: "-0.025em", fontWeight: "700" }],
+          "display-lg":    ["clamp(2rem, 7.5vw, 3.6rem)",  { lineHeight: "1.02", letterSpacing: "-0.02em",  fontWeight: "700" }],
+          "headline-lg":   ["clamp(1.85rem, 7vw, 3.4rem)", { lineHeight: "1.05", letterSpacing: "-0.02em",  fontWeight: "700" }],
+          "headline-md":   ["clamp(1.2rem, 4vw, 1.6rem)",  { lineHeight: "1.2",  fontWeight: "700" }],
+          "headline-sm":   ["clamp(1.1rem, 3.4vw, 1.3rem)",{ lineHeight: "1.25", fontWeight: "700" }],
+          "title-md":      ["1.16rem", { lineHeight: "1.4",  fontWeight: "600" }],
+          "quote":         ["clamp(1.05rem, 3.4vw, 1.4rem)", { lineHeight: "1.45", fontWeight: "600" }],
+          "body-md":       ["1.05rem",  { lineHeight: "1.7",  fontWeight: "300" }],
+          "body-sm":       ["0.86rem",  { lineHeight: "1.6",  fontWeight: "300" }],
+          "body-strong":   ["0.92rem",  { lineHeight: "1.5",  fontWeight: "600" }],
+          "data-value":    ["0.87rem",  { lineHeight: "1.5",  fontWeight: "400" }],
+          "mono-md":       ["0.82rem",  { lineHeight: "1.5",  fontWeight: "400" }],
+          "label-eyebrow": ["0.66rem",  { lineHeight: "1.4",  letterSpacing: "0.26em", fontWeight: "500" }],
+          "label-caps":    ["0.6rem",   { lineHeight: "1.4",  letterSpacing: "0.24em", fontWeight: "500" }],
+          "label-micro":   ["0.55rem",  { lineHeight: "1.4",  letterSpacing: "0.2em",  fontWeight: "500" }],
+          "label-button":  ["0.7rem",   { lineHeight: "1.4",  letterSpacing: "0.18em", fontWeight: "600" }]
+        },
+        spacing: {
+          "xxs": "4px", "xs": "8px", "sm": "12px", "md": "16px",
+          "lg": "24px", "xl": "40px", "xxl": "64px", "xxxl": "80px"
+        },
+        borderRadius: {
+          /* brutalisme: sudut 90° di seluruh sistem */
+          "none": "0px", "sm": "0px", "DEFAULT": "0px", "md": "0px",
+          "lg": "0px", "xl": "0px", "2xl": "0px", "3xl": "0px", "full": "0px"
+        },
+        maxWidth: { "shell": "1320px", "wide": "1440px" }
+      }
+    }
+  };
+</script>
+<style>
+  /* --- Font lokal (offline-safe, sama dengan yang dipakai index.html) --- */
+  @font-face { font-family:'Playfair Display'; src:url('assets/fonts/PlayfairDisplay-var.woff2') format('woff2');
+               font-weight:400 900; font-display:swap; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/Inter-var.woff2') format('woff2');
+               font-weight:100 900; font-display:swap; }
+  @font-face { font-family:'JetBrains Mono'; src:url('assets/fonts/JetBrainsMono-var.woff2') format('woff2');
+               font-weight:100 800; font-display:swap; }
+
+  /* --- Utilitas hasil dedup dari 7 halaman Stitch ---
+     Nilai warna ditulis literal karena var(--color-*) tidak pernah
+     didefinisikan di kode aslinya. --- */
+  :root {
+    --gold: #C9A24B;
+    --gold-bright: #EBD79B;
+    --nav-h: 56px;
+  }
+  .grayscale-28      { filter: grayscale(28%); }
+  .hard-shadow-gold  { box-shadow: 4px 4px 0 0 var(--gold); }
+  .hard-shadow-red   { box-shadow: 4px 4px 0 0 #E62129; }
+  .hard-shadow       { box-shadow: 8px 8px 0 0 rgba(201,162,75,.13); }
+  .hard-shadow-solid { box-shadow: 8px 8px 0 0 var(--gold); }
+  @media (max-width: 640px) {
+    /* bayangan tebal bikin overflow horizontal di HP */
+    .hard-shadow, .hard-shadow-solid { box-shadow: 4px 4px 0 0 rgba(201,162,75,.13); }
+  }
+  .radial-bg {
+    background-image: radial-gradient(circle at 50% 42%, #16151C 0%, #0D0D11 62%, #08080A 100%);
+  }
+  .dashed-divider { border-bottom: 1px dashed rgba(201,162,75,.14); }
+  .content-z      { position: relative; z-index: 10; }
+  .watermark {
+    position: absolute; top: .75rem; right: 1rem;
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: clamp(2.75rem, 12vw, 5rem); line-height: 1;
+    color: rgba(255,255,255,.045); pointer-events: none; z-index: 0;
+  }
+  .border-strength    { border-color: #C9A24B; }
+  .border-weakness    { border-color: rgba(230,33,41,.42); }
+  .border-opportunity { border-color: rgba(143,199,178,.38); }
+  .border-threat      { border-color: rgba(209,154,99,.38); }
+  .text-strength    { color: #C9A24B; }
+  .text-weakness    { color: #E4737A; }
+  .text-opportunity { color: #8FC7B2; }
+  .text-threat      { color: #D19A63; }
+  /* --- Mind map: highlight node ⇄ kartu anggota --- */
+  .mm-node rect       { transition: stroke .18s ease, fill .18s ease; }
+  .node-active rect   { stroke: var(--gold-bright) !important; stroke-width: 2.4px !important; fill: #1B1B23 !important; }
+  .card-active        { border-color: var(--gold-bright) !important; background-color: #1B1B23 !important; }
+
+  /* --- Navigasi & scroll --- */
+  section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
+  .nav-link.is-active { color: var(--gold-bright); }
+  .nav-link.is-active::after { transform: scaleX(1); }
+  .nav-link::after {
+    content: ''; display: block; height: 1px; background: var(--gold-bright);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+
+  /* --- Reveal on scroll (dimatikan bila user minta reduced motion) --- */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* --- Anti-overflow horizontal di layar kecil --- */
+  html, body { overflow-x: hidden; }
+  h1, h2, h3 { overflow-wrap: break-word; }
+
+  /* --- Print sederhana: file ini bukan sumber PDF resmi (pakai index.html),
+         tapi Ctrl+P tetap menghasilkan sesuatu yang terbaca. --- */
+  @media print {
+    #nav, #mobile-menu, .scroll-hint, #to-top { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    section[id] { break-inside: avoid; }
+  }
+</style>
+</head>
+
+<body class="bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-background">
+
+<a href="#hero" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-background focus:px-sm focus:py-xs focus:font-label-button focus:text-label-button focus:uppercase">Lewati ke konten</a>
+
+<!-- ======================================================================
+     NAVBAR — satu-satunya navbar, anchor mengarah ke section nyata
+     ====================================================================== -->
+<header id="nav" class="sticky top-0 z-50 h-[56px] bg-surface/85 backdrop-blur-md border-b border-outline-variant">
+  <div class="mx-auto max-w-wide h-full px-md sm:px-lg md:px-xxxl flex items-center justify-between gap-md">
+    <a href="#hero" class="flex items-center gap-sm shrink-0 group">
+      <span class="w-[10px] h-[10px] bg-signal shrink-0" aria-hidden="true"></span>
+      <span class="font-label-caps text-label-caps uppercase text-on-surface group-hover:text-primary-bright transition-colors">Ahmad&nbsp;Budi&nbsp;Santoso</span>
+    </a>
+
+    <!-- menu desktop -->
+    <nav class="hidden lg:flex items-center gap-xl" aria-label="Navigasi halaman">
+      <a class="nav-link font-label-caps text-label-caps uppercase text-on-surface-dim hover:text-primary-bright transition-colors" href="#profil">Profil</a>
+      <a class="nav-link font-label-caps text-label-caps uppercase text-on-surface-dim hover:text-primary-bright transition-colors" href="#swot">SWOT</a>
+      <a class="nav-link font-label-caps text-label-caps uppercase text-on-surface-dim hover:text-primary-bright transition-colors" href="#mindofus">Mind of Us</a>
+      <a class="nav-link font-label-caps text-label-caps uppercase text-on-surface-dim hover:text-primary-bright transition-colors" href="#resume">Resume</a>
+      <a class="nav-link font-label-caps text-label-caps uppercase text-on-surface-dim hover:text-primary-bright transition-colors" href="#pengalaman">Pengalaman</a>
+    </nav>
+
+    <div class="flex items-center gap-xs">
+      <a href="#penutup" class="hidden sm:inline-flex items-center border border-primary px-sm py-xxs font-label-button text-label-button uppercase text-primary hover:bg-primary hover:text-background transition-colors">Unduh PDF</a>
+      <!-- tombol menu mobile -->
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+              class="lg:hidden w-[36px] h-[36px] border border-outline-gold grid place-items-center text-primary hover:bg-surface-hover transition-colors">
+        <span class="sr-only">Buka menu</span>
+        <svg id="icon-open" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="1.6"/></svg>
+        <svg id="icon-close" class="hidden" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- panel menu mobile -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-outline-gold">
+    <nav class="flex flex-col px-md sm:px-lg py-sm" aria-label="Navigasi halaman (mobile)">
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-on-surface-dim border-b border-outline-variant" href="#profil">01 — Profil Diri</a>
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-on-surface-dim border-b border-outline-variant" href="#swot">02 — Analisis SWOT</a>
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-on-surface-dim border-b border-outline-variant" href="#mindofus">03 — Mind of Us</a>
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-on-surface-dim border-b border-outline-variant" href="#resume">04 — Resume Materi</a>
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-on-surface-dim border-b border-outline-variant" href="#pengalaman">05 — Pengalaman</a>
+      <a class="mm-link py-sm font-label-caps text-label-caps uppercase text-primary" href="#penutup">Penutup &amp; Unduh PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="mx-auto max-w-wide w-full px-md sm:px-lg md:px-xxxl">
+  <!-- ====================================================================
+       00 · HERO
+       ==================================================================== -->
+  <div class="flex items-center justify-between gap-md border-b border-outline-variant py-sm font-label-micro text-label-micro uppercase text-on-surface-muted">
+    <span>TelUtizen Starter Book</span>
+    <span class="hidden sm:inline">Portofolio &amp; Resume</span>
+    <span class="text-primary">PKKMB 2026</span>
+  </div>
+
+  <section id="hero" class="relative grid grid-cols-1 md:grid-cols-[1.35fr_0.85fr] gap-xl md:gap-xxl items-center md:items-end py-xl md:py-xxl md:min-h-[calc(100vh-56px-120px)]">
+    <div class="flex flex-col gap-lg">
+      <span class="font-label-eyebrow text-label-eyebrow uppercase text-signal">[00]</span>
+
+      <h1 class="font-display-xl text-display-xl uppercase bg-clip-text text-transparent bg-gradient-to-br from-on-surface to-primary-bright">
+        Ahmad&nbsp;Budi<br />Santoso.
+      </h1>
+
+      <ul class="flex flex-wrap gap-xs" role="list">
+        <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-label-caps text-label-caps uppercase text-on-surface-dim">S1 Informatika</li>
+        <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-label-caps text-label-caps uppercase text-on-surface-dim">Angkatan 2026</li>
+        <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-label-caps text-label-caps uppercase text-on-surface-dim flex items-center gap-xs">
+          <span class="w-[6px] h-[6px] bg-signal" aria-hidden="true"></span>Gugus 12
+        </li>
+      </ul>
+
+      <dl class="grid grid-cols-2 md:grid-cols-3 gap-px bg-outline-gold border border-outline-gold">
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">NIM</dt><dd class="font-data-value text-data-value text-on-surface">1301260045</dd></div>
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Gugus</dt><dd class="font-data-value text-data-value text-on-surface">Gugus 12</dd></div>
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Prodi</dt><dd class="font-data-value text-data-value text-on-surface">S1 Informatika</dd></div>
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Fakultas</dt><dd class="font-data-value text-data-value text-on-surface">Fakultas Informatika</dd></div>
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Asal Daerah</dt><dd class="font-data-value text-data-value text-on-surface">Jakarta Selatan</dd></div>
+        <div class="bg-surface-raised px-sm py-sm"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Kegiatan</dt><dd class="font-data-value text-data-value text-on-surface">PKKMB 2026</dd></div>
+      </dl>
+
+      <div class="flex flex-col sm:flex-row gap-sm sm:gap-md pt-xs">
+        <a href="#profil" class="hard-shadow-gold inline-flex justify-center items-center bg-primary text-background px-lg py-sm font-label-button text-label-button uppercase hover:bg-primary-bright transition-colors">Mulai Baca</a>
+        <a href="#penutup" class="inline-flex justify-center items-center border border-primary text-primary px-lg py-sm font-label-button text-label-button uppercase hover:bg-primary hover:text-background transition-colors">Unduh PDF</a>
+      </div>
+    </div>
+    <figure class="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mx-auto md:mx-0 md:ml-auto">
+      <div class="border-2 border-primary p-xs">
+        <div class="relative border border-outline-gold aspect-[3/4] bg-surface-inset overflow-hidden">
+          <img src="assets/img/foto-profil.jpg" alt="Foto formal Ahmad Budi Santoso"
+               class="w-full h-full object-cover grayscale-28"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div style="display:none" class="absolute inset-0 place-items-center text-center px-md font-label-micro text-label-micro uppercase leading-loose text-on-surface-muted">
+            Foto formal<br />assets/img/foto-profil.jpg
+          </div>
+        </div>
+      </div>
+      <figcaption class="mt-xs font-label-micro text-label-micro uppercase text-on-surface-muted">Fig 01. Student Identification</figcaption>
+    </figure>
+
+    <!-- indikator scroll: hanya di layar lebar, tidak mengganggu layout mobile -->
+    <div class="scroll-hint hidden lg:flex absolute bottom-0 right-0 translate-y-8 origin-bottom-right rotate-90 items-center gap-sm">
+      <span class="font-label-micro text-label-micro uppercase text-on-surface-muted">Scroll</span>
+      <span class="w-[48px] h-[1px] bg-outline-gold" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-between gap-md border-t border-outline-variant py-sm font-label-micro text-label-micro uppercase text-on-surface-muted">
+    <span class="font-mono">ABS_STARTERBOOK_26.PDF</span>
+    <span class="hidden sm:inline">Telkom University</span>
+    <span>11 Sep 2026</span>
+  </div>
+
+  <!-- ====================================================================
+       01 · PROFIL DIRI
+       ==================================================================== -->
+  <section id="profil" class="py-xxl border-t border-outline-gold">
+    <header class="reveal mb-xl flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="border border-outline-gold px-xs py-xxs font-mono-md text-mono-md text-primary bg-surface-inset">01</span>
+        <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">Profil Diri</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">Perkenalan</h2>
+      <p class="font-body-md text-body-md text-on-surface-dim max-w-2xl">
+        Identitas, cara kerja, dan hal-hal kecil yang membentuk cara saya melihat sesuatu.
+      </p>
+    </header>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <!-- Deskripsi singkat — maksimal 5 kalimat (ketentuan buku penugasan) -->
+      <article class="reveal md:col-span-2 bg-surface-raised border border-outline-gold p-lg md:p-xl">
+        <h3 class="font-label-caps text-label-caps uppercase text-primary mb-lg">Deskripsi Singkat</h3>
+        <ol class="flex flex-col gap-md" role="list">
+          <li class="flex gap-sm items-start">
+            <span class="shrink-0 border border-outline-gold bg-surface-inset px-xs py-xxs font-mono-md text-mono-md text-primary">01</span>
+            <p class="font-body-md text-body-md text-on-surface-dim">Saya Ahmad Budi Santoso, mahasiswa baru S1 Informatika di Fakultas Informatika Telkom University.</p>
+          </li>
+          <li class="flex gap-sm items-start">
+            <span class="shrink-0 border border-outline-gold bg-surface-inset px-xs py-xxs font-mono-md text-mono-md text-primary">02</span>
+            <p class="font-body-md text-body-md text-on-surface-dim">Minat terbesar saya ada di rekayasa perangkat lunak, karena di situ logika dan sisi visual bisa bertemu.</p>
+          </li>
+          <li class="flex gap-sm items-start">
+            <span class="shrink-0 border border-outline-gold bg-surface-inset px-xs py-xxs font-mono-md text-mono-md text-primary">03</span>
+            <p class="font-body-md text-body-md text-on-surface-dim">Cara belajar saya cenderung praktis: memecah masalah jadi bagian kecil, lalu mencobanya langsung.</p>
+          </li>
+          <li class="flex gap-sm items-start">
+            <span class="shrink-0 border border-outline-gold bg-surface-inset px-xs py-xxs font-mono-md text-mono-md text-primary">04</span>
+            <p class="font-body-md text-body-md text-on-surface-dim">Dalam tim saya biasanya mengambil peran perapi ide dan penjaga tenggat.</p>
+          </li>
+          <li class="flex gap-sm items-start">
+            <span class="shrink-0 border border-outline-gold bg-surface-inset px-xs py-xxs font-mono-md text-mono-md text-primary">05</span>
+            <p class="font-body-md text-body-md text-on-surface-dim">Empat tahun ke depan saya ingin lulus dengan portofolio produk yang benar-benar dipakai orang.</p>
+          </li>
+        </ol>
+      </article>
+
+      <!-- Tiga kata + hobi -->
+      <article class="reveal bg-surface-raised border border-outline-gold p-lg md:p-xl flex flex-col gap-lg">
+        <div>
+          <h3 class="font-label-caps text-label-caps uppercase text-primary mb-md">Tiga Kata Tentang Saya</h3>
+          <ul class="flex flex-wrap gap-xs" role="list">
+            <li class="border border-primary px-sm py-xxs font-body-strong text-body-strong uppercase text-primary-bright">Tekun</li>
+            <li class="border border-primary px-sm py-xxs font-body-strong text-body-strong uppercase text-primary-bright">Teliti</li>
+            <li class="border border-primary px-sm py-xxs font-body-strong text-body-strong uppercase text-primary-bright">Penasaran</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label-caps text-label-caps uppercase text-primary mb-md">Hobi</h3>
+          <ul class="flex flex-wrap gap-xs" role="list">
+            <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-body-sm text-body-sm text-on-surface-dim">Pemrograman</li>
+            <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-body-sm text-body-sm text-on-surface-dim">Desain Grafis</li>
+            <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-body-sm text-body-sm text-on-surface-dim">Catur</li>
+            <li class="border border-outline-gold bg-surface-inset px-sm py-xxs font-body-sm text-body-sm text-on-surface-dim">Musik</li>
+          </ul>
+        </div>
+      </article>
+      <!-- Fun fact -->
+      <article class="reveal relative bg-primary/10 border border-outline-gold border-l-2 border-l-primary p-lg md:p-xl overflow-hidden">
+        <span aria-hidden="true" class="absolute -top-2 left-xs font-display text-[5rem] leading-none text-primary/20 select-none">&ldquo;</span>
+        <h3 class="font-label-caps text-label-caps uppercase text-primary mb-md relative">Fun Fact</h3>
+        <p class="font-quote text-quote text-primary-bright relative">
+          Saya bisa mengingat rute angkot satu kota, tapi rutin lupa di mana menaruh kunci.
+        </p>
+      </article>
+
+      <!-- Harapan -->
+      <article class="reveal md:col-span-2 bg-surface-raised border border-outline-gold p-lg md:p-xl">
+        <h3 class="font-label-caps text-label-caps uppercase text-primary mb-md">Harapan Selama Menjadi Mahasiswa</h3>
+        <p class="font-body-md text-body-md text-on-surface-dim max-w-4xl">
+          Saya ingin memakai empat tahun ini bukan hanya untuk mengumpulkan nilai, tapi untuk
+          benar-benar belajar membangun sesuatu bersama orang lain: masuk ke satu UKM yang serius,
+          ikut minimal satu kompetisi tingkat nasional, dan menutup masa studi dengan karya yang
+          bisa saya tunjukkan tanpa perlu banyak penjelasan.
+        </p>
+      </article>
+
+      <!-- Data identitas -->
+      <article class="reveal md:col-span-2">
+        <h3 class="font-label-caps text-label-caps uppercase text-primary mb-md">Data Identitas</h3>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-outline-gold border border-outline-gold">
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Nama Lengkap</dt><dd class="font-data-value text-data-value text-on-surface">Ahmad Budi Santoso</dd></div>
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">NIM</dt><dd class="font-mono text-data-value text-on-surface">1301260045</dd></div>
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Kelompok / Gugus</dt><dd class="font-data-value text-data-value text-on-surface">Gugus 12</dd></div>
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Program Studi</dt><dd class="font-data-value text-data-value text-on-surface">S1 Informatika</dd></div>
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Fakultas</dt><dd class="font-data-value text-data-value text-on-surface">Fakultas Informatika</dd></div>
+          <div class="bg-surface-raised p-md"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Asal Daerah</dt><dd class="font-data-value text-data-value text-on-surface">Jakarta Selatan, DKI Jakarta</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       02 · ANALISIS DIRI (SWOT)
+       ==================================================================== -->
+  <section id="swot" class="py-xxl border-t border-outline-gold">
+    <header class="reveal mb-xl flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="border border-outline-gold px-xs py-xxs font-mono-md text-mono-md text-primary bg-surface-inset">02</span>
+        <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">Analisis Diri</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">SWOT</h2>
+      <p class="font-body-md text-body-md text-on-surface-dim max-w-2xl">
+        Empat kuadran: apa yang saya bawa, apa yang masih saya perbaiki, apa yang bisa saya ambil,
+        dan apa yang perlu saya jaga.
+      </p>
+    </header>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <!-- STRENGTHS -->
+      <article class="reveal relative overflow-hidden bg-surface-raised border-2 border-strength hard-shadow p-lg md:p-xl transition-transform duration-300 md:hover:-translate-y-1">
+        <span class="watermark" aria-hidden="true">S</span>
+        <div class="content-z">
+          <div class="flex items-center gap-sm mb-lg">
+            <span class="w-[40px] h-[40px] shrink-0 grid place-items-center border-[1.5px] border-strength font-display text-title-md text-strength">S</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-strength">Strengths</h3>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">Faktor internal · menguntungkan</p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-md" role="list">
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Konsisten pada tenggat</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Tiga tahun di kepanitiaan tanpa satu pun laporan yang terlambat saya kumpulkan.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Cepat belajar alat baru</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Terbiasa membaca dokumentasi sampai selesai sebelum bertanya ke orang lain.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Peka pada detail visual</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Latar desain grafis membuat saya cepat menangkap ketidakrapian tata letak.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- WEAKNESSES -->
+      <article class="reveal relative overflow-hidden bg-surface-raised border-2 border-weakness hard-shadow p-lg md:p-xl transition-transform duration-300 md:hover:-translate-y-1">
+        <span class="watermark" aria-hidden="true">W</span>
+        <div class="content-z">
+          <div class="flex items-center gap-sm mb-lg">
+            <span class="w-[40px] h-[40px] shrink-0 grid place-items-center border-[1.5px] border-weakness font-display text-title-md text-weakness">W</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-weakness">Weaknesses</h3>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">Faktor internal · menghambat</p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-md" role="list">
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Terlalu lama menyempurnakan</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Sedang saya tekan dengan batas waktu per tugas, bukan per hasil.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Kurang nyaman berbicara di depan</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Rencananya diperbaiki lewat UKM yang banyak presentasi.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Sulit menolak permintaan</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Mulai saya atasi dengan mencatat beban kerja mingguan.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+      <!-- OPPORTUNITIES -->
+      <article class="reveal relative overflow-hidden bg-surface-raised border-2 border-opportunity hard-shadow p-lg md:p-xl transition-transform duration-300 md:hover:-translate-y-1">
+        <span class="watermark" aria-hidden="true">O</span>
+        <div class="content-z">
+          <div class="flex items-center gap-sm mb-lg">
+            <span class="w-[40px] h-[40px] shrink-0 grid place-items-center border-[1.5px] border-opportunity font-display text-title-md text-opportunity">O</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-opportunity">Opportunities</h3>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">Faktor eksternal · menguntungkan</p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-md" role="list">
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Ekosistem UKM yang besar</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Banyak komunitas teknologi aktif yang menerima mahasiswa tingkat pertama.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Kompetisi rutin tiap semester</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Peluang membangun portofolio nyata sejak tahun pertama.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Jaringan alumni industri</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Jalur magang yang bisa dikejar lebih awal lewat program kampus.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- THREATS -->
+      <article class="reveal relative overflow-hidden bg-surface-raised border-2 border-threat hard-shadow p-lg md:p-xl transition-transform duration-300 md:hover:-translate-y-1">
+        <span class="watermark" aria-hidden="true">T</span>
+        <div class="content-z">
+          <div class="flex items-center gap-sm mb-lg">
+            <span class="w-[40px] h-[40px] shrink-0 grid place-items-center border-[1.5px] border-threat font-display text-title-md text-threat">T</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-threat">Threats</h3>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">Faktor eksternal · menghambat</p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-md" role="list">
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Persaingan yang ketat</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Diantisipasi dengan memilih satu bidang untuk didalami lebih awal.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Beban akademik menumpuk</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Diatur lewat jadwal mingguan tetap dan evaluasi tiap akhir pekan.</p>
+            </li>
+            <li class="pb-md dashed-divider last:border-0 last:pb-0">
+              <p class="font-body-strong text-body-strong text-on-surface mb-xxs">Teknologi berubah cepat</p>
+              <p class="font-body-sm text-body-sm text-on-surface-muted">Fokus pada dasar-dasar yang bertahan lama, bukan sekadar alat populer.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- ====================================================================
+       03 · MIND OF US
+       ==================================================================== -->
+  <section id="mindofus" class="py-xxl border-t border-outline-gold">
+    <header class="reveal mb-xl flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="border border-outline-gold px-xs py-xxs font-mono-md text-mono-md text-primary bg-surface-inset">03</span>
+        <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">Mind of Us</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">Mind Map Kelompok</h2>
+      <p class="font-body-md text-body-md text-on-surface-dim max-w-2xl">
+        Pusat peta adalah identitas saya; lima cabang adalah anggota Gugus 12.
+        Sentuh atau klik salah satu cabang untuk melompat ke kartu profilnya.
+      </p>
+    </header>
+
+    <div class="reveal border-2 border-primary radial-bg hard-shadow p-sm md:p-lg">
+      <p class="scroll-hint md:hidden mb-sm font-label-micro text-label-micro uppercase text-on-surface-muted text-center">
+        &larr; Geser untuk melihat seluruh peta &rarr;
+      </p>
+      <div class="overflow-x-auto overscroll-x-contain">
+        <svg class="w-full min-w-[720px] h-auto" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Mind map: identitas diri di tengah dengan lima anggota kelompok sebagai cabang">
+          <defs>
+            <pattern id="mm-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(201,162,75,0.07)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1000" height="600" fill="url(#mm-grid)" />
+
+          <!-- konektor -->
+          <g stroke="rgba(201,162,75,0.45)" stroke-width="1.4" stroke-dasharray="5 5" fill="none">
+            <path d="M 500 200 L 500 127" />
+            <path d="M 680 270 L 730 200" />
+            <path d="M 680 360 L 740 453" />
+            <path d="M 320 360 L 270 453" />
+            <path d="M 320 270 L 270 200" />
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8479" letter-spacing="1.5">
+            <text x="510" y="168">01</text>
+            <text x="700" y="228">02</text>
+            <text x="700" y="418">03</text>
+            <text x="284" y="418">04</text>
+            <text x="284" y="228">05</text>
+          </g>
+          <!-- pusat: identitas diri (6 field sesuai ketentuan) -->
+          <g class="mm-core" transform="translate(320,200)">
+            <rect width="360" height="200" fill="#100E0A" stroke="#EBD79B" stroke-width="2.4" />
+            <text x="180" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.6" fill="#C9A24B">IDENTITAS DIRI</text>
+            <text x="180" y="62" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="700" fill="#F4F1EA">Ahmad Budi Santoso</text>
+            <g font-family="Inter, sans-serif" font-size="12" fill="#B9B2A5">
+              <text x="24" y="96">Asal · Jakarta Selatan</text>
+              <text x="24" y="118">Prodi · S1 Informatika</text>
+              <text x="24" y="140">Fakultas · Fakultas Informatika</text>
+              <text x="24" y="162">Hobi · Pemrograman, Catur</text>
+              <text x="24" y="184" fill="#EBD79B" font-style="italic">Fun fact · Hafal rute angkot satu kota.</text>
+            </g>
+          </g>
+
+          <!-- cabang: 5 anggota kelompok -->
+          <g class="mm-node cursor-pointer" data-target="card-1" tabindex="0" role="button" aria-label="Lihat profil Siti Rahmawati">
+            <rect x="400" y="53" width="200" height="74" fill="#17161D" stroke="#C9A24B" stroke-width="1.4" />
+            <text x="500" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2" fill="#C9A24B">ANGGOTA 01</text>
+            <text x="500" y="102" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#F4F1EA">Siti Rahmawati</text>
+            <text x="500" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8A8479">S1 Sistem Informasi</text>
+          </g>
+          <g class="mm-node cursor-pointer" data-target="card-2" tabindex="0" role="button" aria-label="Lihat profil Reza Pratama">
+            <rect x="730" y="163" width="200" height="74" fill="#17161D" stroke="#C9A24B" stroke-width="1.4" />
+            <text x="830" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2" fill="#C9A24B">ANGGOTA 02</text>
+            <text x="830" y="212" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#F4F1EA">Reza Pratama</text>
+            <text x="830" y="229" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8A8479">S1 Teknik Elektro</text>
+          </g>
+          <g class="mm-node cursor-pointer" data-target="card-3" tabindex="0" role="button" aria-label="Lihat profil Dewi Lestari">
+            <rect x="690" y="453" width="200" height="74" fill="#17161D" stroke="#C9A24B" stroke-width="1.4" />
+            <text x="790" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2" fill="#C9A24B">ANGGOTA 03</text>
+            <text x="790" y="502" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#F4F1EA">Dewi Lestari</text>
+            <text x="790" y="519" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8A8479">S1 Desain Komunikasi Visual</text>
+          </g>
+          <g class="mm-node cursor-pointer" data-target="card-4" tabindex="0" role="button" aria-label="Lihat profil Andi Kusuma">
+            <rect x="110" y="453" width="200" height="74" fill="#17161D" stroke="#C9A24B" stroke-width="1.4" />
+            <text x="210" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2" fill="#C9A24B">ANGGOTA 04</text>
+            <text x="210" y="502" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#F4F1EA">Andi Kusuma</text>
+            <text x="210" y="519" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8A8479">S1 Teknik Industri</text>
+          </g>
+          <g class="mm-node cursor-pointer" data-target="card-5" tabindex="0" role="button" aria-label="Lihat profil Budi Gunawan">
+            <rect x="70" y="163" width="200" height="74" fill="#17161D" stroke="#C9A24B" stroke-width="1.4" />
+            <text x="170" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2" fill="#C9A24B">ANGGOTA 05</text>
+            <text x="170" y="212" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#F4F1EA">Budi Gunawan</text>
+            <text x="170" y="229" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#8A8479">S1 Bisnis Digital</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <h3 class="reveal mt-xl mb-md font-label-caps text-label-caps uppercase text-primary">Profil Anggota Kelompok</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-lg">
+      <article id="card-1" class="reveal member-card border border-outline-gold bg-surface-inset p-md transition-colors">
+        <div class="flex items-baseline justify-between gap-xs pb-sm mb-sm border-b border-outline-gold">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Siti Rahmawati</h4>
+          <span class="font-mono text-label-micro text-primary shrink-0">01</span>
+        </div>
+        <dl class="flex flex-col gap-sm">
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Asal</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Bandung, Jawa Barat</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Prodi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">S1 Sistem Informasi</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fakultas</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Fakultas Rekayasa Industri</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Hobi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Menulis cerita pendek</dd></div>
+          <div class="pt-sm border-t border-dashed border-outline-gold"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fun Fact</dt><dd class="font-body-sm text-body-sm italic text-primary-bright">Pernah menang lomba mengetik cepat tingkat provinsi.</dd></div>
+        </dl>
+      </article>
+
+      <article id="card-2" class="reveal member-card border border-outline-gold bg-surface-inset p-md transition-colors">
+        <div class="flex items-baseline justify-between gap-xs pb-sm mb-sm border-b border-outline-gold">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Reza Pratama</h4>
+          <span class="font-mono text-label-micro text-primary shrink-0">02</span>
+        </div>
+        <dl class="flex flex-col gap-sm">
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Asal</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Medan, Sumatera Utara</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Prodi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">S1 Teknik Elektro</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fakultas</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Fakultas Teknik Elektro</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Hobi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Merakit perangkat elektronik</dd></div>
+          <div class="pt-sm border-t border-dashed border-outline-gold"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fun Fact</dt><dd class="font-body-sm text-body-sm italic text-primary-bright">Memperbaiki radio kakeknya saat kelas lima SD.</dd></div>
+        </dl>
+      </article>
+
+      <article id="card-3" class="reveal member-card border border-outline-gold bg-surface-inset p-md transition-colors">
+        <div class="flex items-baseline justify-between gap-xs pb-sm mb-sm border-b border-outline-gold">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Dewi Lestari</h4>
+          <span class="font-mono text-label-micro text-primary shrink-0">03</span>
+        </div>
+        <dl class="flex flex-col gap-sm">
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Asal</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Yogyakarta, DIY</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Prodi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">S1 Desain Komunikasi Visual</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fakultas</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Fakultas Industri Kreatif</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Hobi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Ilustrasi digital</dd></div>
+          <div class="pt-sm border-t border-dashed border-outline-gold"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fun Fact</dt><dd class="font-body-sm text-body-sm italic text-primary-bright">Menggambar dengan tangan kiri, menulis dengan tangan kanan.</dd></div>
+        </dl>
+      </article>
+      <article id="card-4" class="reveal member-card border border-outline-gold bg-surface-inset p-md transition-colors">
+        <div class="flex items-baseline justify-between gap-xs pb-sm mb-sm border-b border-outline-gold">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Andi Kusuma</h4>
+          <span class="font-mono text-label-micro text-primary shrink-0">04</span>
+        </div>
+        <dl class="flex flex-col gap-sm">
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Asal</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Makassar, Sulawesi Selatan</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Prodi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">S1 Teknik Industri</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fakultas</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Fakultas Rekayasa Industri</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Hobi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Futsal dan lari pagi</dd></div>
+          <div class="pt-sm border-t border-dashed border-outline-gold"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fun Fact</dt><dd class="font-body-sm text-body-sm italic text-primary-bright">Bisa menyebut nama semua kabupaten di Sulawesi.</dd></div>
+        </dl>
+      </article>
+
+      <article id="card-5" class="reveal member-card border border-outline-gold bg-surface-inset p-md transition-colors">
+        <div class="flex items-baseline justify-between gap-xs pb-sm mb-sm border-b border-outline-gold">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Budi Gunawan</h4>
+          <span class="font-mono text-label-micro text-primary shrink-0">05</span>
+        </div>
+        <dl class="flex flex-col gap-sm">
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Asal</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Semarang, Jawa Tengah</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Prodi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">S1 Bisnis Digital</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fakultas</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Fakultas Ekonomi &amp; Bisnis</dd></div>
+          <div><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Hobi</dt><dd class="font-body-sm text-body-sm text-on-surface-dim">Berjualan daring</dd></div>
+          <div class="pt-sm border-t border-dashed border-outline-gold"><dt class="font-label-micro text-label-micro uppercase text-on-surface-muted">Fun Fact</dt><dd class="font-body-sm text-body-sm italic text-primary-bright">Sudah punya toko daring sejak kelas dua SMA.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       04 · RESUME MATERI
+       ==================================================================== -->
+  <section id="resume" class="py-xxl border-t border-outline-gold">
+    <div class="mx-auto max-w-shell">
+      <header class="reveal mb-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="border border-outline-gold px-xs py-xxs font-mono-md text-mono-md text-primary bg-surface-inset">04</span>
+          <span class="w-8 h-[1px] bg-primary" aria-hidden="true"></span>
+          <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">Resume</span>
+        </div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Materi PKKMB</h2>
+        <p class="font-body-md text-body-md text-on-surface-dim max-w-2xl">
+          Setiap materi dicatat dalam tiga bagian: poin utama yang disampaikan, hal baru yang saya
+          pelajari, dan kesimpulan dengan bahasa saya sendiri.
+        </p>
+      </header>
+
+      <div class="flex flex-col gap-lg">
+        <article class="reveal bg-surface-raised border-2 border-outline-gold hard-shadow p-lg flex flex-col gap-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-sm pb-md border-b-2 border-outline-gold">
+            <div class="flex items-baseline gap-sm">
+              <span class="font-display text-[2rem] leading-none text-primary">01</span>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Pengenalan Budaya Kampus</h3>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-dim">Dr. Ir. M. Aman</p>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">14 Agustus 2026</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Poin Utama</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Sejarah dan nilai dasar Telkom University sebagai kampus teknologi.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Budaya akademik: integritas, kolaborasi, dan tanggung jawab pribadi.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Peran mahasiswa dalam menjaga reputasi almamater.</span></li>
+              </ul>
+            </div>
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Hal yang Dipelajari</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Perbedaan pola belajar SMA dan perguruan tinggi yang menuntut inisiatif sendiri.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Plagiarisme punya konsekuensi akademik yang nyata, bukan sekadar teguran.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-primary/[0.06] border border-outline-gold p-md">
+            <h4 class="font-label-caps text-label-caps uppercase text-primary mb-xs">Kesimpulan</h4>
+            <p class="font-body-sm text-body-sm text-primary-bright">
+              Budaya kampus bukan aturan yang ditempel di dinding, tapi kebiasaan harian yang saya
+              pilih sendiri sejak minggu pertama.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal bg-surface-raised border-2 border-outline-gold hard-shadow p-lg flex flex-col gap-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-sm pb-md border-b-2 border-outline-gold">
+            <div class="flex items-baseline gap-sm">
+              <span class="font-display text-[2rem] leading-none text-primary">02</span>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Etika &amp; Tata Tertib Mahasiswa</h3>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-dim">Biro Kemahasiswaan</p>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">15 Agustus 2026</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Poin Utama</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Hak dan kewajiban mahasiswa yang diatur dalam pedoman akademik.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Jenis pelanggaran dan tahapan sanksinya.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Etika berkomunikasi dengan dosen dan tenaga kependidikan.</span></li>
+              </ul>
+            </div>
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Hal yang Dipelajari</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Cara menulis surel resmi ke dosen: subjek jelas, identitas lengkap, permintaan spesifik.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Jejak digital ikut dinilai, termasuk yang di media sosial.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-primary/[0.06] border border-outline-gold p-md">
+            <h4 class="font-label-caps text-label-caps uppercase text-primary mb-xs">Kesimpulan</h4>
+            <p class="font-body-sm text-body-sm text-primary-bright">
+              Tata tertib lebih mudah dijalani kalau dipahami alasannya, bukan hanya dihafal daftar
+              larangannya.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal bg-surface-raised border-2 border-outline-gold hard-shadow p-lg flex flex-col gap-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-sm pb-md border-b-2 border-outline-gold">
+            <div class="flex items-baseline gap-sm">
+              <span class="font-display text-[2rem] leading-none text-primary">03</span>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Strategi Belajar di Perguruan Tinggi</h3>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-dim">Tim Akademik</p>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">16 Agustus 2026</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Poin Utama</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Sistem SKS, IPK, dan cara menyusun rencana studi tiap semester.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Manajemen waktu antara kuliah, organisasi, dan istirahat.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Pemanfaatan perpustakaan digital dan basis data jurnal kampus.</span></li>
+              </ul>
+            </div>
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Hal yang Dipelajari</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Teknik belajar berselang lebih efektif daripada belajar menumpuk sebelum ujian.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Mencatat ulang materi dengan bahasa sendiri membantu menandai bagian yang belum paham.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-primary/[0.06] border border-outline-gold p-md">
+            <h4 class="font-label-caps text-label-caps uppercase text-primary mb-xs">Kesimpulan</h4>
+            <p class="font-body-sm text-body-sm text-primary-bright">
+              Nilai bagus lebih ditentukan oleh kebiasaan mingguan yang kecil dan rutin daripada
+              usaha besar di akhir semester.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal bg-surface-raised border-2 border-outline-gold hard-shadow p-lg flex flex-col gap-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-sm pb-md border-b-2 border-outline-gold">
+            <div class="flex items-baseline gap-sm">
+              <span class="font-display text-[2rem] leading-none text-primary">04</span>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Organisasi &amp; Kreativitas Mahasiswa</h3>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-dim">Presma Telkom</p>
+              <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">17 Agustus 2026</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Poin Utama</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Struktur lembaga kemahasiswaan dan jalur masuk ke tiap UKM.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Ragam UKM: teknologi, seni, olahraga, dan kewirausahaan.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Kanal pendanaan untuk lomba dan proyek mahasiswa.</span></li>
+              </ul>
+            </div>
+            <div class="border-l-2 border-primary pl-sm">
+              <h4 class="font-label-caps text-label-caps uppercase text-primary mb-sm">Hal yang Dipelajari</h4>
+              <ul class="flex flex-col gap-xs" role="list">
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Satu organisasi yang diikuti serius lebih berharga daripada lima yang setengah jalan.</span></li>
+                <li class="flex gap-xs font-body-sm text-body-sm text-on-surface-dim"><span class="text-primary shrink-0">&mdash;</span><span>Di UKM Fair saya tertarik pada komunitas pengembangan perangkat lunak dan fotografi.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-primary/[0.06] border border-outline-gold p-md">
+            <h4 class="font-label-caps text-label-caps uppercase text-primary mb-xs">Kesimpulan</h4>
+            <p class="font-body-sm text-body-sm text-primary-bright">
+              Semester ini saya akan mendaftar ke satu UKM teknologi dan menjadikannya tempat
+              berlatih hal yang belum saya kuasai.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ====================================================================
+       05 · PENGALAMAN (opsional menurut buku penugasan)
+       ==================================================================== -->
+  <section id="pengalaman" class="py-xxl border-t border-outline-gold">
+    <header class="reveal mb-xl flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="border border-outline-gold px-xs py-xxs font-mono-md text-mono-md text-primary bg-surface-inset">05</span>
+        <span class="w-8 h-[1px] bg-primary/30" aria-hidden="true"></span>
+        <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">Pengalaman</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">Organisasi &amp; Kepanitiaan</h2>
+      <p class="font-body-md text-body-md text-on-surface-dim max-w-2xl">
+        Rekam jejak sebelum masuk kampus — tempat saya belajar bekerja dengan tenggat dan orang lain.
+      </p>
+    </header>
+
+    <div class="reveal relative pl-lg md:pl-xl">
+      <div class="absolute left-0 top-2 bottom-0 w-[2px] bg-primary/30" aria-hidden="true"></div>
+
+      <article class="relative pb-lg mb-lg dashed-divider">
+        <span class="absolute -left-[29px] md:-left-[45px] top-[6px] w-[12px] h-[12px] bg-primary border-2 border-background z-10" aria-hidden="true"></span>
+        <div class="flex flex-col md:flex-row md:items-baseline gap-xxs md:gap-lg">
+          <p class="md:min-w-[120px] shrink-0 font-mono text-label-micro uppercase text-primary">2024 &mdash; 2025</p>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Kepala Divisi Kreatif &amp; Desain</h3>
+            <p class="font-body-strong text-body-strong text-on-surface-dim mb-xs">Himpunan Mahasiswa &mdash; SMA Negeri 8 Jakarta</p>
+            <p class="font-body-sm text-body-sm text-on-surface-muted max-w-2xl">
+              Memimpin lima anggota untuk seluruh kebutuhan visual organisasi: identitas acara,
+              publikasi media sosial, dan pedoman desain yang masih dipakai kepengurusan berikutnya.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="relative pb-lg mb-lg dashed-divider">
+        <span class="absolute -left-[29px] md:-left-[45px] top-[6px] w-[12px] h-[12px] bg-primary border-2 border-background z-10" aria-hidden="true"></span>
+        <div class="flex flex-col md:flex-row md:items-baseline gap-xxs md:gap-lg">
+          <p class="md:min-w-[120px] shrink-0 font-mono text-label-micro uppercase text-primary">2023 &mdash; 2024</p>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Koordinator Logistik &amp; Infrastruktur</h3>
+            <p class="font-body-strong text-body-strong text-on-surface-dim mb-xs">Tech Festival Antar Sekolah</p>
+            <p class="font-body-sm text-body-sm text-on-surface-muted max-w-2xl">
+              Mengatur kebutuhan alat dan tata ruang untuk acara dua hari dengan lebih dari 400
+              peserta, termasuk penjadwalan bongkar-pasang panggung.
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="relative">
+        <span class="absolute -left-[29px] md:-left-[45px] top-[6px] w-[12px] h-[12px] bg-primary border-2 border-background z-10" aria-hidden="true"></span>
+        <div class="flex flex-col md:flex-row md:items-baseline gap-xxs md:gap-lg">
+          <p class="md:min-w-[120px] shrink-0 font-mono text-label-micro uppercase text-primary">2022 &mdash; 2023</p>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Staf Departemen Jurnalistik</h3>
+            <p class="font-body-strong text-body-strong text-on-surface-dim mb-xs">Lembaga Pers Mahasiswa Sekolah</p>
+            <p class="font-body-sm text-body-sm text-on-surface-muted max-w-2xl">
+              Menulis dan menyunting liputan kegiatan sekolah dengan tenggat mingguan; belajar
+              memisahkan opini dari fakta dalam satu tulisan.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       PENUTUP
+       ==================================================================== -->
+  <section id="penutup" class="py-xxl border-t-2 border-primary">
+    <div class="grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr] gap-xl md:gap-xxl items-start">
+      <div class="reveal flex flex-col gap-md">
+        <span class="font-label-eyebrow text-label-eyebrow uppercase text-primary">&mdash; Penutup</span>
+        <h2 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-on-surface to-primary">
+          Ahmad Budi Santoso
+        </h2>
+        <p class="font-label-caps text-label-caps uppercase text-on-surface-dim">
+          S1 Informatika · Fakultas Informatika · Telkom University
+        </p>
+        <p class="font-body-md text-body-md text-on-surface-dim max-w-xl mt-xs">
+          Terima kasih sudah membaca sampai bagian ini. Berkas yang sama juga dikumpulkan dalam
+          bentuk PDF ke LMS sesuai ketentuan buku penugasan.
+        </p>
+      </div>
+
+      <aside class="reveal bg-surface-raised border border-outline-gold p-lg flex flex-col gap-lg">
+        <div>
+          <h3 class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Berkas Pengumpulan</h3>
+          <p class="font-mono text-mono-md text-primary-bright break-all">TelUtizen&nbsp;StarterBook_Ahmad&nbsp;Budi&nbsp;Santoso_Gugus&nbsp;12.pdf</p>
+        </div>
+        <div class="pt-md border-t border-outline-gold">
+          <h3 class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Batas Akhir</h3>
+          <p class="font-data-value text-data-value text-on-surface">11 September 2026 · 23.59 WIB</p>
+        </div>
+        <div class="pt-md border-t border-outline-gold">
+          <h3 class="font-label-micro text-label-micro uppercase text-on-surface-muted mb-xxs">Dikumpulkan Ke</h3>
+          <p class="font-data-value text-data-value text-on-surface">LMS Telkom University</p>
+        </div>
+        <!-- TODO: arahkan href ke file PDF hasil ./export-pdf.sh di folder dist/ -->
+        <a href="#" class="w-full inline-flex justify-center items-center border border-primary text-primary px-lg py-sm font-label-button text-label-button uppercase hover:bg-primary hover:text-background transition-colors">Unduh PDF</a>
+      </aside>
+    </div>
+
+    <p class="mt-xxl pt-sm border-t border-outline-gold text-center font-label-micro text-label-micro uppercase text-on-surface-muted">
+      TelUtizen Starter Book · Portofolio &amp; Resume · PKKMB Universitas Telkom 2026
+    </p>
+  </section>
+</main>
+<!-- ======================================================================
+     FOOTER — satu-satunya footer
+     ====================================================================== -->
+<footer class="border-t border-outline-gold bg-surface">
+  <div class="mx-auto max-w-wide px-md sm:px-lg md:px-xxxl py-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-sm">
+    <p class="font-label-micro text-label-micro uppercase text-on-surface-muted">
+      © 2026 Ahmad Budi Santoso · TelUtizen Starter Book
+    </p>
+    <nav class="flex flex-wrap gap-md" aria-label="Navigasi footer">
+      <a href="#hero" class="font-label-micro text-label-micro uppercase text-on-surface-muted hover:text-primary transition-colors">Awal</a>
+      <a href="#profil" class="font-label-micro text-label-micro uppercase text-on-surface-muted hover:text-primary transition-colors">Profil</a>
+      <a href="#mindofus" class="font-label-micro text-label-micro uppercase text-on-surface-muted hover:text-primary transition-colors">Mind of Us</a>
+      <a href="#penutup" class="font-label-micro text-label-micro uppercase text-on-surface-muted hover:text-primary transition-colors">Penutup</a>
+    </nav>
+  </div>
+</footer>
+
+<button id="to-top" type="button" aria-label="Kembali ke atas"
+        class="hidden fixed bottom-lg right-lg z-40 w-[40px] h-[40px] bg-primary text-background place-items-center hover:bg-primary-bright transition-colors">
+  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M8 2L3 7M8 2l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Menu mobile ---------- */
+  var btn  = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  var iOpen = document.getElementById('icon-open');
+  var iClose = document.getElementById('icon-close');
+
+  function setMenu(open) {
+    menu.classList.toggle('hidden', !open);
+    iOpen.classList.toggle('hidden', open);
+    iClose.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () {
+    setMenu(menu.classList.contains('hidden'));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mm-link'), function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+  });
+  /* ---------- Reveal on scroll ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
+  } else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(reveals, function (el) { ro.observe(el); });
+  }
+
+  /* ---------- Nav aktif mengikuti section yang terlihat ---------- */
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var sections = document.querySelectorAll('#profil, #swot, #mindofus, #resume, #pengalaman');
+  if ('IntersectionObserver' in window) {
+    var no = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var a = links[en.target.id];
+        if (a) a.classList.toggle('is-active', en.isIntersecting);
+      });
+    }, { rootMargin: '-56px 0px -55% 0px' });
+    Array.prototype.forEach.call(sections, function (s) { no.observe(s); });
+  }
+
+  /* ---------- Mind map ⇄ kartu anggota ---------- */
+  var nodes = document.querySelectorAll('.mm-node');
+  var current = null;
+
+  function clear() {
+    Array.prototype.forEach.call(nodes, function (n) { n.classList.remove('node-active'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.member-card'), function (c) {
+      c.classList.remove('card-active');
+    });
+    current = null;
+  }
+  function highlight(node, scroll) {
+    var card = document.getElementById(node.getAttribute('data-target'));
+    if (!card) return;
+    if (current === node && scroll) { clear(); return; }
+    clear();
+    node.classList.add('node-active');
+    card.classList.add('card-active');
+    current = node;
+    if (scroll) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+  Array.prototype.forEach.call(nodes, function (node) {
+    /* hover = pratinjau, klik/Enter = kunci highlight + lompat ke kartu */
+    node.addEventListener('mouseenter', function () { if (!current) highlight(node, false); });
+    node.addEventListener('mouseleave', function () { if (current === node) return; clear(); });
+    node.addEventListener('focus', function () { highlight(node, false); });
+    node.addEventListener('click', function () { highlight(node, true); });
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); highlight(node, true); }
+    });
+  });
+
+  /* klik kartu anggota juga menyorot node-nya */
+  Array.prototype.forEach.call(document.querySelectorAll('.member-card'), function (card) {
+    card.addEventListener('click', function () {
+      var node = document.querySelector('.mm-node[data-target="' + card.id + '"]');
+      if (node) highlight(node, false);
+    });
+  });
+
+  /* ---------- Tombol kembali ke atas ---------- */
+  var top = document.getElementById('to-top');
+  function toggleTop() {
+    var show = window.scrollY > 600;
+    top.classList.toggle('hidden', !show);
+    top.classList.toggle('grid', show);
+  }
+  top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', toggleTop, { passive: true });
+  toggleTop();
+})();
+</script>
+</body>
+</html>

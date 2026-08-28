@@ -1,0 +1,175 @@
+/* ==========================================================================
+   ATURAN CETAK — A4 FULL-BLEED, TEMA GELAP DIPERTAHANKAN
+   File PDF dikumpulkan lewat LMS dan dibaca di layar, jadi latar gelap
+   tetap dipakai. Untuk versi terang (cetak di kertas fisik), lihat blok
+   "MODE TERANG" di bagian paling bawah file ini.
+
+   Margin halaman dibuat 0 supaya latar gelap penuh sampai tepi kertas.
+   Jarak tepi diatur lewat padding tiap blok halaman (--mt / --ms).
+   ========================================================================== */
+
+@page { size: A4; margin: 0; }
+
+:root { --mt: 16mm; --ms: 14mm; }
+
+html, body {
+  background: #08080A !important;
+  background-image: none !important;
+  background-attachment: initial !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html, body, * {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+body { font-size: 9.6pt !important; line-height: 1.55 !important; }
+
+/* Elemen khusus layar disembunyikan */
+.nav, .hero__scroll, .btn, .hero__cta { display: none !important; }
+
+/* Animasi reveal tidak boleh menyembunyikan isi di PDF */
+.reveal, .reveal.is-in { opacity: 1 !important; transform: none !important; }
+
+/* --------------------- KERANGKA HALAMAN --------------------- */
+.hero, .sec, .foot {
+  padding: var(--mt) var(--ms) !important;
+  max-width: none !important; width: auto !important; margin: 0 !important;
+  border: 0 !important;
+}
+.sec, .foot { break-before: page; }
+
+/* Sampul & penutup: satu halaman penuh */
+.hero, .foot {
+  min-height: 297mm; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero__grid { grid-template-columns: 1fr .8fr !important; align-items: center !important;
+  flex: 1; align-content: center; }
+.hero__photo { max-width: 76mm !important; }
+.hero__name { font-size: 37pt !important; line-height: .96 !important;
+  color: #EBD79B !important; background: none !important;
+  -webkit-text-fill-color: #EBD79B !important; }
+.hero__meta { break-inside: avoid; grid-template-columns: repeat(2, 1fr) !important; }
+.katalist { margin-bottom: 8mm !important; }
+.hero__bar { font-size: 6.4pt !important; letter-spacing: .12em !important;
+  flex-wrap: nowrap !important; }
+.hero__bar--top { margin-bottom: 0 !important; padding-bottom: 4mm !important; }
+.hero__bar--bot { margin-top: 0 !important; padding-top: 4mm !important; }
+
+/* Judul section */
+.sec__head { break-after: avoid; margin-bottom: 7mm !important; }
+.sec__title { font-size: 21pt !important; }
+.sec__lede { font-size: 9pt !important; }
+.eyebrow { font-size: 7pt !important; }
+.label { font-size: 6.4pt !important; margin-bottom: 2mm !important; }
+/* --------------------------- 01 PROFIL --------------------------- */
+.profil { gap: 5mm !important; }
+.panel { padding: 5mm !important; break-inside: avoid; }
+.quote { font-size: 12pt !important; }
+.prose, .prose ol li { font-size: 9.4pt !important; }
+.idgrid dd, .hero__meta dd, .chips li { font-size: 9pt !important; }
+
+/* --------------------------- 02 SWOT --------------------------- */
+.swot { gap: 5mm !important; }
+.sw { padding: 5mm !important; break-inside: avoid; }
+.sw__title { font-size: 13pt !important; }
+.sw__itemTitle { font-size: 9.4pt !important; }
+.sw__itemBody { font-size: 8.8pt !important; }
+
+/* --------------------------- 03 MIND OF US ---------------------------
+   Section ini memakan 2 halaman: mind map, lalu kartu profil anggota.
+   Padding dipindah ke tiap blok agar halaman kedua tetap punya margin. */
+#mindofus { padding: 0 !important; }
+#mindofus > .sec__head { padding: var(--mt) var(--ms) 0 !important; margin-bottom: 5mm !important; }
+.mapwrap { margin: 0 var(--ms) var(--mt) !important; padding: 6mm !important;
+  break-inside: avoid; min-height: 214mm; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; }
+.mindmap { width: 100% !important; height: auto !important; }
+.mm-node rect { fill: #17161D !important; }
+.mm-core rect { fill: #100E0A !important; }
+
+.teman { break-before: page; margin: 0 !important;
+  padding: var(--mt) var(--ms) 6mm !important;
+  grid-template-columns: repeat(3, 1fr) !important; gap: 4mm !important;
+  align-content: start; }
+.teman::before {
+  content: '03 — MIND OF US · PROFIL ANGGOTA KELOMPOK';
+  grid-column: 1 / -1;
+  font-family: 'JBMono', monospace; font-size: 7pt; letter-spacing: .24em;
+  color: #C9A24B; border-bottom: 1px solid rgba(201,162,75,.24);
+  padding-bottom: 3mm; margin-bottom: 0;
+}
+.tm { padding: 4mm !important; break-inside: avoid; transform: none !important; }
+.tm__top { margin-bottom: 3mm !important; padding-bottom: 2.5mm !important; }
+.tm__nama { font-size: 11pt !important; }
+.tm dl { gap: 2.6mm !important; }
+.tm dd { font-size: 8.4pt !important; }
+.tm dt { font-size: 5.6pt !important; }
+.tm__fun { margin-top: 3mm !important; padding-top: 2.5mm !important; }
+
+/* --------------------------- 04 RESUME ---------------------------
+   Materi dikelompokkan per halaman oleh app.js (.pagegroup). */
+#resume { padding: 0 !important; }
+#resume > .sec__head { padding: var(--mt) var(--ms) 0 !important; margin-bottom: 5mm !important; }
+.resume { gap: 0 !important; }
+.pagegroup { display: grid; gap: 5mm; padding: 0 var(--ms) var(--mt) !important; }
+.pagegroup + .pagegroup { break-before: page; padding-top: var(--mt) !important; }
+/* Halaman lanjutan resume diberi kop berjalan agar konsisten dengan halaman teman */
+.pagegroup + .pagegroup::before {
+  content: '04 — RESUME · LANJUTAN';
+  font-family: 'JBMono', monospace; font-size: 7pt; letter-spacing: .24em;
+  color: #C9A24B; border-bottom: 1px solid rgba(201,162,75,.24);
+  padding-bottom: 3mm;
+}
+.rs { padding: 5mm !important; break-inside: avoid; }
+.rs__body { grid-template-columns: 1fr 1fr !important; }
+.rs__judul { font-size: 13pt !important; }
+.rs__num { font-size: 17pt !important; }
+.rs__meta { font-size: 6.6pt !important; }
+.rs__block li, .rs__concl p { font-size: 8.8pt !important; }
+.rs__concl { padding: 4mm !important; }
+/* --------------------------- 05 PENGALAMAN --------------------------- */
+.tl { break-inside: avoid; padding: 4mm 0 !important; }
+.tl__peran { font-size: 11.5pt !important; }
+.tl__desc, .tl__org { font-size: 8.8pt !important; }
+
+/* --------------------------- PENUTUP --------------------------- */
+.foot__grid { grid-template-columns: 1.4fr .8fr !important;
+  flex: 1; align-content: center; }
+.foot__big { font-size: 30pt !important; color: #EBD79B !important;
+  background: none !important; -webkit-text-fill-color: #EBD79B !important; }
+.foot__side { padding: 5mm !important; }
+.foot__side .btn { display: none !important; }
+.foot__fine { font-size: 6.4pt !important; margin-top: 0 !important; }
+
+/* ==========================================================================
+   MODE TERANG (opsional — untuk dicetak di kertas fisik)
+   Cara pakai: hapus pembuka dan penutup komentar CSS yang mengapit blok
+   di bawah ini, sehingga aturannya ikut aktif.
+   ========================================================================== */
+/*
+html, body { background: #FFFFFF !important; color: #14141A !important; }
+.panel, .sw, .rs, .tm, .mapwrap, .foot__side, .idgrid > div, .hero__meta > div,
+.rs__concl, .chips li { background: #FFFFFF !important; border-color: #C9A24B !important; }
+.idgrid, .hero__meta { background: #C9A24B !important; }
+.prose, .sw__itemBody, .rs__block li, .tm dd, .tl__desc, .mono { color: #33333B !important; }
+.sec__title, .tm__nama, .rs__judul, .tl__peran, .sw__title,
+.idgrid dd, .hero__meta dd { color: #0B0B0F !important; }
+.hero__name, .foot__big { color: #7A5F14 !important; -webkit-text-fill-color: #7A5F14 !important; }
+.quote, .rs__concl p, .tm__fun dd { color: #6F5510 !important; }
+.label, .rs__meta, .eyebrow { color: #6B6459 !important; }
+.katalist li { color: #6F5510 !important; background: #FFF !important; }
+.mm-node rect, .mm-core rect { fill: #FFFFFF !important; stroke: #C9A24B !important; }
+.mm-name, .mm-coreLine { fill: #14141A !important; }
+.mm-coreName { fill: #7A5F14 !important; }
+.mm-sub, .mm-num { fill: #6B6459 !important; }
+.mm-link { stroke: #C9A24B !important; opacity: .85 !important; }
+.frame img { filter: none !important; }
+.sw::after { color: rgba(0,0,0,.06) !important; }
+*/
+
+
